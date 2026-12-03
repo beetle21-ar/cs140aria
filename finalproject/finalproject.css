@@ -1,6 +1,7 @@
 *{
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 .header-navbar {
@@ -61,7 +62,6 @@
     text-transform: uppercase;
     padding: 0.35rem 0;
     border-bottom: 2px solid transparent;
-    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-current {
@@ -76,6 +76,7 @@
     align-items: flex-start;
     gap: 24px;
     padding: 24px 32px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
 .sidebar {
@@ -102,6 +103,7 @@
 .sidebar img {
     display: block;
     object-fit: cover;
+    background-color: #faf6f0;
 }
 
 .figure-current {
@@ -179,4 +181,88 @@
 
 .subtitle {
     font-weight: 900;
+}
+
+.food-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+    
+.food-table th, .food-table td {
+    border: 1px solid #d6c7b4;
+    padding: 8px;
+}
+
+.food-table img {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+}
+
+.main-list {
+    padding-left: 24px; margin: 10px 0;
+}
+
+.paratype-1 {
+    margin-bottom: 14px; line-height: 1.6;
+}
+
+footer {
+    padding: 16px 32px;
+    background-color: #3a2314;
+    color: #efe3d4;
+} 
+
+footer a {
+    color: #f6d594;
+}
+
+@media (max-width: 768px) {
+    .header-navbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .nav-1 {
+        width: 100%;
+        padding: 12px 16px;
+        min-height: 48px;
+        text-align: center;
+    }
+
+    .nav-current {
+        width: 100%;
+        padding: 12px 16px;
+        min-height: 48px;
+        background-color: #3a2314;
+        border-radius: 6px;
+        text-align: center;
+    }
+
+    .main-sidebar {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-width: 100%;
+        flex: none;
+        border-left: none;
+        border-top: 1px solid #d6c7b4;
+        padding: 20px 0 0 0;
+    }
+
+    .logo {
+        font-size: 2rem;
+        width: 100%;
+        max-width: 100%;
+    }
 }
