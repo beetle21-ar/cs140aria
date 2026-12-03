@@ -1,0 +1,17 @@
+.sidebar-link:hover .figure-notcurrent {
+    border-color: #b86b24;
+    background-color: #faf6f0;
+    box-shadow: 0 3px 8px rgba(74, 44, 24, 0.12);
+}
+
+.nav-1:focus,
+.nav-current:focus {
+    outline: 3px solid #f6d594;
+    outline-offset: 3px;
+}
+
+.nav-1:hover,
+.nav-current:hover {
+    color: #f6d594;
+    border-bottom-color: rgba(246, 213, 148, 0.6);
+}

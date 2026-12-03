@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header &amp; Navbar Design Options | CATW</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f4efe8;
+            color: #2c221e;
+            padding: 32px 24px 60px;
+            line-height: 1.5;
+        }
+
+        .page-intro {
+            max-inline-size: 1100px;
+            margin: 0 auto 32px;
+        }
+
+        .page-intro h1 {
+            font-size: 1.75rem;
+            color: #4a2c18;
+            margin-block-end: 0.35rem;
+        }
+
+        .page-intro p {
+            color: #6b584c;
+            font-size: 0.95rem;
+        }
+
+        .showcase {
+            max-inline-size: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .option-block {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-meta strong {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7c4d25;
+        }
+
+        .option-meta span {
+            font-size: 0.9rem;
+            color: #5e4e44;
+            margin-inline-start: 0.5rem;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #f6d594;
+            outline-offset: 3px;
+        }
+
+        /* =========================================================
+           Shared Brand Block (Left)
+           ========================================================= */
+        .brand {
+            display: flex;
+            flex-direction: column;
+            inline-size: fit-content;
+        }
+
+        .brand .logo {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+            line-height: 1;
+            letter-spacing: 0.06em;
+            color: #efe3d4;
+        }
+
+        .brand .name {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            color: #e6dccf;
+            margin-block-start: 0.3rem;
+            padding-block-start: 0.25rem;
+            border-block-start: 1px solid rgba(230, 220, 207, 0.55);
+        }
+
+        /* =========================================================
+           OPTION 1: Classic Editorial Underline (Vertically Centered)
+           ========================================================= */
+        .hdr-1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            background-color: #4a2c18;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            border-block-end: 3px solid #b86b24;
+            box-shadow: 0 4px 12px rgba(74, 44, 24, 0.16);
+        }
+
+        .hdr-1 .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hdr-1 .nav-1 {
+            color: #efe3d4;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding-block: 0.35rem;
+            border-block-end: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .hdr-1 .nav-1:hover {
+            color: #f6d594;
+            border-block-end-color: rgba(246, 213, 148, 0.6);
+        }
+
+        .hdr-1 .nav-1[aria-current="page"] {
+            color: #f6d594;
+            font-weight: 700;
+            border-block-end-color: #f6d594;
+        }
+
+        /* =========================================================
+           OPTION 2: Bottom-Aligned Magazine Masthead + Subtle Dividers
+           ========================================================= */
+        .hdr-2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            background-color: #4a2c18;
+            padding: 1.15rem 2rem 1rem;
+            border-radius: 8px;
+            border-block-end: 2px solid #f6d594;
+            box-shadow: 0 4px 12px rgba(74, 44, 24, 0.16);
+        }
+
+        .hdr-2 .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .hdr-2 .nav-1 {
+            color: #efe3d4;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding-inline-end: 1.5rem;
+            border-inline-end: 1px solid rgba(230, 220, 207, 0.3);
+            transition: color 0.2s ease;
+        }
+
+        .hdr-2 .nav-1:last-child {
+            padding-inline-end: 0;
+            border-inline-end: none;
+        }
+
+        .hdr-2 .nav-1:hover {
+            color: #f6d594;
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        .hdr-2 .nav-1[aria-current="page"] {
+            color: #f6d594;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        /* =========================================================
+           OPTION 3: Warm Pill Buttons on Right
+           ========================================================= */
+        .hdr-3 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            background-color: #4a2c18;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(74, 44, 24, 0.16);
+        }
+
+        .hdr-3 .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hdr-3 .nav-1 {
+            color: #efe3d4;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.5rem 1.15rem;
+            border-radius: 999px;
+            border: 1px solid rgba(239, 227, 212, 0.28);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .hdr-3 .nav-1:hover {
+            background-color: rgba(246, 213, 148, 0.16);
+            border-color: #f6d594;
+            color: #f6d594;
+        }
+
+        .hdr-3 .nav-1[aria-current="page"] {
+            background-color: #f6d594;
+            border-color: #f6d594;
+            color: #3a2314;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           OPTION 4: Heritage Print Journal (All-Serif + Double Accent)
+           ========================================================= */
+        .hdr-4 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            background-color: #3b2212;
+            padding: 1.15rem 2.25rem;
+            border-radius: 8px;
+            border-block-end: 4px double #f6d594;
+            box-shadow: 0 4px 12px rgba(59, 34, 18, 0.2);
+        }
+
+        .hdr-4 .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2.25rem;
+        }
+
+        .hdr-4 .nav-1 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #efe3d4;
+            text-decoration: none;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            padding-block: 0.25rem;
+            border-block-end: 1px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .hdr-4 .nav-1:hover {
+            color: #f6d594;
+            border-block-end-color: #f6d594;
+        }
+
+        .hdr-4 .nav-1[aria-current="page"] {
+            color: #f6d594;
+            font-weight: 700;
+            border-block-end: 2px solid #f6d594;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-intro">
+        <h1>Header &amp; Navbar Suggestions — CATW</h1>
+        <p>Logo &amp; name on the left, inline navigation links on the right with balanced spacing. Hover over links to preview interaction.</p>
+    </div>
+
+    <main class="showcase">
+        <!-- OPTION 1 -->
+        <section class="option-block">
+            <div class="option-meta">
+                <strong>Option 1</strong>
+                <span>Classic Editorial Underline — vertically centered uppercase links with a clean gold active underline.</span>
+            </div>
+            <div class="hdr-1">
+                <header class="brand">
+                    <h1 class="logo">CATW</h1>
+                    <p class="name">Culture Around the World</p>
+                </header>
+                <nav class="navbar" aria-label="Primary Option 1">
+                    <a class="nav-1" href="#" aria-current="page">Home</a>
+                    <a class="nav-1" href="#">Update</a>
+                    <a class="nav-1" href="#">Mission</a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- OPTION 2 -->
+        <section class="option-block">
+            <div class="option-meta">
+                <strong>Option 2</strong>
+                <span>Bottom-Aligned Masthead — links sit level with the subtitle, separated by thin vertical dividers.</span>
+            </div>
+            <div class="hdr-2">
+                <header class="brand">
+                    <h1 class="logo">CATW</h1>
+                    <p class="name">Culture Around the World</p>
+                </header>
+                <nav class="navbar" aria-label="Primary Option 2">
+                    <a class="nav-1" href="#" aria-current="page">Home</a>
+                    <a class="nav-1" href="#">Update</a>
+                    <a class="nav-1" href="#">Mission</a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- OPTION 3 -->
+        <section class="option-block">
+            <div class="option-meta">
+                <strong>Option 3</strong>
+                <span>Warm Pill Links — rounded outlined links on the right, with a solid gold pill for the active page.</span>
+            </div>
+            <div class="hdr-3">
+                <header class="brand">
+                    <h1 class="logo">CATW</h1>
+                    <p class="name">Culture Around the World</p>
+                </header>
+                <nav class="navbar" aria-label="Primary Option 3">
+                    <a class="nav-1" href="#" aria-current="page">Home</a>
+                    <a class="nav-1" href="#">Update</a>
+                    <a class="nav-1" href="#">Mission</a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- OPTION 4 -->
+        <section class="option-block">
+            <div class="option-meta">
+                <strong>Option 4</strong>
+                <span>Heritage Print Journal — all-serif links with generous spacing and a double-gold bottom rule.</span>
+            </div>
+            <div class="hdr-4">
+                <header class="brand">
+                    <h1 class="logo">CATW</h1>
+                    <p class="name">Culture Around the World</p>
+                </header>
+                <nav class="navbar" aria-label="Primary Option 4">
+                    <a class="nav-1" href="#" aria-current="page">Home</a>
+                    <a class="nav-1" href="#">Update</a>
+                    <a class="nav-1" href="#">Mission</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
