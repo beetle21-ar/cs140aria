@@ -198,7 +198,7 @@
 .table-reference {
     display: block;
     font-style: italic;
-    font-size: 0.5rem;
+    font-size: 0.75rem;
     line-height: 1.2;
 }
 
@@ -225,7 +225,11 @@
 }
 
 iframe {
-    max-width: 100%; border: none;
+    border: none;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 9;
 }
 
 .form-container {
@@ -348,6 +352,7 @@ footer a {
 
     .food-table {
         font-size: 1rem;
+        min-width: 520px;
     }
 
     .form-container {
