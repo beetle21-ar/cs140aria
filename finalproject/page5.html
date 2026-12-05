@@ -14,8 +14,11 @@
         </header>
         <nav class="navbar">
             <a class="nav-1" href="index.html">Home</a>
-            <a class="nav-1" href="#">Update</a>
-            <a class="nav-1" href="#">Mission</a>
+            <a class="nav-1" href="page1.html">Clothing</a>
+            <a class="nav-1" href="page2.html">Food</a>
+            <a class="nav-1" href="page3.html">Language</a>
+            <a class="nav-1" href="page4.html">Music</a>
+            <a class="nav-current" href="page5.html">Yogyakarta</a>
         </nav>
     </div>
     <div class="main-sidebar">
@@ -68,7 +71,7 @@
             </a>
             <a class="sidebar-link" href="page1.html">
                 <figure class="figure-sidebar figure-notcurrent">
-                    <img src="images/clothing.jpg" alt="Javanese Batik Sarong and Kebaya">
+                    <img src="images/clothing.jpg" alt="Javanese Batik Sarung and Kebaya">
                     <figcaption>
                         <p>Clothing</p>
                         <span>Batik, kebaya, and traditional Javanese attire.</span>
@@ -113,7 +116,7 @@
     </div>
     <div class="form-container">
         <h2>Javanese Culture Survey</h2>
-        <form id="interest-form" onsubmit="event.preventDefault(); document.getElementById('form-message').style.display = 'block';">
+        <form id="interest-form">
             <fieldset>
                 <legend>How interested are you in the Javanese language? (1–5)</legend>
                 <label><input type="radio" name="language" value="1"> 1</label>
@@ -156,7 +159,7 @@
             </fieldset>
             <button type="submit">Submit</button>
         </form>
-        <p id="form-message" style="display: none;">Thank you for your feedback!</p>
+        <p id="form-message">Thank you for your feedback!</p>
     </div>
     <footer>
         <p>&copy; 2026 Aria Wirastyo.</p>
@@ -170,16 +173,17 @@
             <a href="https://commons.wikimedia.org/wiki/File:Kraton_Yogyakarta_Pagelaran.jpg">Kraton Yogyakarta</a> by Gunkarta (CC BY-SA 3.0)
         </p>
         <p>
-            About form, I will continue to develop the css later. if this p tag still here, it means I couldn't finish this yet due to many deadlines.
-        </p>
-        <p>
             AI Disclosure (Gemini):
         </p>
         <ul>
-            <li>I use a translator and dictionary for words, and Gemini to find the right tone I want in all 6 pages.</li>
-            <li>I asked Gemini how to make a link using a figure, which turns out very satisfying for me to do the process.</li>
-            <li>I used Gemini to increase and deepen my idea to use display: block, flex, and how to do sizing both desktop and phone properly.</li>
+            <li>My idea is original for this project.</li>
+            <li>I used a translator and dictionary for words, and Gemini to find the right tone of persuasion and explanation in all 6 pages.</li>
+            <li>I asked Gemini how to make sidebar using a figure.</li>
+            <li>I asked Gemini to increase and deepen my idea to use display: block, flex, and how to do sizing both desktop and phone properly.</li>
+            <li>I asked Gemini for the errors of my form.</li>
+            <li>I use Gemini for building the Javascript "survey.js".</li>
         </ul>
     </footer>
+    <script src="survey.js"></script>
 </body>
 </html>
